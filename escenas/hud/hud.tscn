@@ -1,7 +1,13 @@
-[gd_scene load_steps=3 format=3 uid="uid://bw3rnvrs3m67l"]
+[gd_scene load_steps=5 format=3 uid="uid://bw3rnvrs3m67l"]
 
 [ext_resource type="Script" uid="uid://c31vo1f40lqo8" path="res://escenas/hud/hud.gd" id="1_xwi0g"]
 [ext_resource type="FontFile" uid="uid://cxhugjke378gw" path="res://assets/fonts/Xolonium-Regular.ttf" id="2_e3ia6"]
+
+[sub_resource type="InputEventAction" id="InputEventAction_xwi0g"]
+action = &"start_game"
+
+[sub_resource type="Shortcut" id="Shortcut_e3ia6"]
+events = [SubResource("InputEventAction_xwi0g")]
 
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_xwi0g")
@@ -55,6 +61,7 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("2_e3ia6")
 theme_override_font_sizes/font_size = 64
+shortcut = SubResource("Shortcut_e3ia6")
 text = "Start"
 
 [node name="MessageTimer" type="Timer" parent="."]

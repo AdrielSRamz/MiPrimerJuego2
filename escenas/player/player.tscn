@@ -45,6 +45,7 @@ sprite_frames = SubResource("SpriteFrames_17f5e")
 animation = &"arriba"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visibility_layer = 2
 shape = SubResource("CapsuleShape2D_w20qm")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
