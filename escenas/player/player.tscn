@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://b46rq4mqg20qh"]
+
+[ext_resource type="Texture2D" uid="uid://vl5ghsar17lr" path="res://assets/art/playerGrey_up1.png" id="1_dm7l5"]
+[ext_resource type="Texture2D" uid="uid://bh42jj3hirfy2" path="res://assets/art/playerGrey_up2.png" id="2_l6u57"]
+[ext_resource type="Texture2D" uid="uid://b51tdw366rhct" path="res://assets/art/playerGrey_walk1.png" id="3_ws6ms"]
+[ext_resource type="Texture2D" uid="uid://cxq5ycbdgueum" path="res://assets/art/playerGrey_walk2.png" id="4_h8kb6"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_17f5e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_dm7l5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_l6u57")
+}],
+"loop": true,
+"name": &"arriba",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ws6ms")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_h8kb6")
+}],
+"loop": true,
+"name": &"caminar",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_w20qm"]
+radius = 27.0
+height = 68.0
+
+[node name="Player" type="Area2D"]
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_17f5e")
+animation = &"arriba"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_w20qm")
